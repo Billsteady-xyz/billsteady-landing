@@ -6,9 +6,14 @@ import WalletIllustration from "../components/icons/WalletIllustration.astro";
 import DirectPayIllustration from "../components/icons/DirectPayIllustration.astro";
 import FeatureIcon from "../components/FeatureIcon.astro";
 
-// TODO: swap once billsteady-web is deployed to Cloudflare Pages. Pointed at
-// the public repo for now - a real, working link, not a dead stub.
-const APP_URL = "https://github.com/BillSteady/billsteady-web";
+// billsteady-web is now live (deployed to Vercel, not Cloudflare - the
+// Cloudflare token never arrived; Vercel was already working for this
+// page, so it was used instead). The app itself is honest about what
+// works today: connecting a wallet works for real, but paying a bill
+// needs a live backend that isn't deployed yet (Supabase/VTpass accounts
+// pending) - that's a true reflection of current state, not something
+// this link should paper over by pointing elsewhere.
+const APP_URL = "https://billsteady-web.vercel.app";
 
 const steps = [
   {
