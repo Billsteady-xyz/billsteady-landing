@@ -8,31 +8,33 @@ USDC, non-custodially. Astro + Tailwind v4, deployed to Vercel.
 
 ## Status
 
-As of 2026-11-08, this reflects a pivot from the original "naira bill
+As of 2026-11-12, this reflects a pivot from the original "naira bill
 planner, no crypto" product to a non-custodial Stellar/stablecoin bill-pay
 app — see [CLAUDE.md](CLAUDE.md) for why and what carries over (the
 non-custodial principle, the contracts repo's security model) versus what
-doesn't (the daily-savings planning concept, the existing app UI). The app
-itself (billsteady-web) has not been rebuilt to match yet — this page is
-ahead of the product on purpose, to validate the new positioning first.
+doesn't (the daily-savings planning concept, the old planner UI).
+
+billsteady-web has since been rebuilt to match: it is live at
+https://billsteady-web.vercel.app, with wallet connect and SEP-10 sign-in
+working for real. Paying a bill is still gated on a deployed backend and a
+VTpass account, so the app is honest about that rather than pretending the
+full flow is live. This page links to the real app, not its source.
 
 One page: hero, problem, how-it-works, trust/safety points, CTA. ~44KB
 total page weight. No backend, no forms, no tracking.
 
-The primary CTA currently links to the
-[billsteady-web](https://github.com/BillSteady/billsteady-web) GitHub repo —
-a real, working link, but a placeholder for the actual deployed app URL,
-which doesn't exist yet (billsteady-web's Cloudflare Pages deploy is
-pending). Swap `APP_URL` in `src/pages/index.astro` once that's live.
+The primary CTA links to the deployed
+[billsteady-web](https://billsteady-web.vercel.app) app. `APP_URL` in
+`src/pages/index.astro` is the single place to change it.
 
 See [CLAUDE.md](CLAUDE.md) for the visual direction ("Sunrise Teal") and the
 design-token system.
 
 ## Related repos
 
-- [billsteady-web](https://github.com/BillSteady/billsteady-web) — the planner PWA
-- [billsteady-backend](https://github.com/BillSteady/billsteady-backend) — Supabase backend
-- [billsteady-contracts](https://github.com/BillSteady/billsteady-contracts) — the Soroban jar smart contract
+- [billsteady-web](https://github.com/BillSteady/billsteady-web) — the wallet-connect + pay-bill PWA
+- [billsteady-backend](https://github.com/BillSteady/billsteady-backend) — Supabase backend (SEP-10 auth, bill verification, quotes, payment tracking)
+- [billsteady-contracts](https://github.com/BillSteady/billsteady-contracts) — the `BillPaymentRouter` Soroban contract
 
 ## Development
 
