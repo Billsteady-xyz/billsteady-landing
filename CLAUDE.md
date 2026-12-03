@@ -29,9 +29,9 @@ Decided and reasoned through with the user before this rewrite:
   an extension, when that work starts.
 
 This repo is one of four:
-- [billsteady-web](https://github.com/willy45590/billsteady-web): the planner PWA
-- [billsteady-backend](https://github.com/willy45590/billsteady-backend): Supabase backend
-- [billsteady-contracts](https://github.com/willy45590/billsteady-contracts): the Soroban jar contract
+- [billsteady-web](https://github.com/Billsteady-xyz/billsteady-web): the planner PWA
+- [billsteady-backend](https://github.com/Billsteady-xyz/billsteady-backend): Supabase backend
+- [billsteady-contracts](https://github.com/Billsteady-xyz/billsteady-contracts): the Soroban jar contract
 - **billsteady-landing** (this repo): the public-facing landing page
 
 ## Visual direction: "Sunrise Teal"

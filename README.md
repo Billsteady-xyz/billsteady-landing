@@ -32,9 +32,9 @@ design-token system.
 
 ## Related repos
 
-- [billsteady-web](https://github.com/willy45590/billsteady-web) — the wallet-connect + pay-bill PWA
-- [billsteady-backend](https://github.com/willy45590/billsteady-backend) — Supabase backend (SEP-10 auth, bill verification, quotes, payment tracking)
-- [billsteady-contracts](https://github.com/willy45590/billsteady-contracts) — the `BillPaymentRouter` Soroban contract
+- [billsteady-web](https://github.com/Billsteady-xyz/billsteady-web) — the wallet-connect + pay-bill PWA
+- [billsteady-backend](https://github.com/Billsteady-xyz/billsteady-backend) — Supabase backend (SEP-10 auth, bill verification, quotes, payment tracking)
+- [billsteady-contracts](https://github.com/Billsteady-xyz/billsteady-contracts) — the `BillPaymentRouter` Soroban contract
 
 ## Development
 
