@@ -23,15 +23,14 @@ Decided and reasoned through with the user before this rewrite:
   contract (`require_auth` on every fund-moving call, no admin path that
   moves user funds) — that still holds even though the "jar" itself
   (locking, time-delay) is no longer the right UI for a pay-now flow.
-- billsteady-web's existing planner UI (30 tests, Bills/Planner/Ask-for-time
-  screens) was built for the dropped persona and is not a starting point
-  for the new app UI — expect that repo to need a comparable rewrite, not
-  an extension, when that work starts.
+- billsteady-web has since been rebuilt to match: the old planner UI
+  (Bills/Planner/Ask-for-time screens) was deleted, not extended, and the
+  app is now a wallet-connect + pay-bill flow.
 
 This repo is one of four:
-- [billsteady-web](https://github.com/Billsteady-xyz/billsteady-web): the planner PWA
+- [billsteady-web](https://github.com/Billsteady-xyz/billsteady-web): the wallet-connect + pay-bill PWA
 - [billsteady-backend](https://github.com/Billsteady-xyz/billsteady-backend): Supabase backend
-- [billsteady-contracts](https://github.com/Billsteady-xyz/billsteady-contracts): the Soroban jar contract
+- [billsteady-contracts](https://github.com/Billsteady-xyz/billsteady-contracts): the BillPaymentRouter Soroban contract
 - **billsteady-landing** (this repo): the public-facing landing page
 
 ## Visual direction: "Sunrise Teal"
@@ -60,9 +59,8 @@ product. Tokens live in `src/styles/global.css` (`@theme` block).
 
 ## Rules
 - No stock photos of people — illustration only, matching the direction above.
-- The primary CTA currently points at the billsteady-web GitHub repo
-  (`src/pages/index.astro`, `APP_URL` constant) — swap it to the real
-  deployed app URL once billsteady-web is live on Cloudflare Pages.
+- The primary CTA points at the deployed billsteady-web app on Vercel
+  (`src/pages/index.astro`, `APP_URL` constant).
 - Keep this page light — it's often the first thing a user on a cheap
   Android phone over 3G loads, before they've decided BillSteady is worth
   their data. Current build: ~44KB total.
