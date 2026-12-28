@@ -25,7 +25,7 @@ export const FRIENDBOT_URL = "https://lab.stellar.org/account/fund";
 
 /** Must match the `billers` table in billsteady-backend and the wallets in billsteady-web. */
 export const BILLERS = "Ikeja Electric, MTN airtime, MTN data, DStv and WAEC";
-export const WALLETS = "Freighter, Lobstr, xBull, Albedo or Rabet";
+export const WALLETS = "Varial (formerly Freighter), Lobstr, xBull, Albedo or Rabet";
 
 interface StageCopy {
   title: string;
