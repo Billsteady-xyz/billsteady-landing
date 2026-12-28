@@ -13,7 +13,7 @@ The maintainer aims to reply to new issues, claims and PRs within 2 working days
 
 ## Making a change
 
-You need Node 20+ and pnpm. Before opening a PR, run the same checks CI runs:
+You need Node 22.12+ and pnpm. Before opening a PR, run the same checks CI runs:
 
 ```sh
 pnpm install --frozen-lockfile
