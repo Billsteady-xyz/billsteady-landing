@@ -50,17 +50,33 @@ product. Tokens live in `src/styles/global.css` (`@theme` block).
   wouldn't represent the actual audience, and there isn't any on hand that
   would.
 
+## Stage: testnet preview
+`src/config.ts` holds `STAGE` ("preview" or "live"), the app URL, the biller
+and wallet lists, and every string that changes at launch. The app is on
+Stellar testnet and the biller step is simulated, so this site must never
+suggest that a real bill gets paid. A "live" build fails until `/privacy` and
+`/terms` are replaced. The launch checklist is in README.md.
+
 ## Stack
-- Astro (static output) + Tailwind v4 (CSS-first `@theme`, no config file)
-- Deployed to Vercel
+- Astro 7 (static output, no client JS) + Tailwind v4 (CSS-first `@theme`, no config file)
+- `compressHTML: true` in `astro.config.mjs` matters: Astro 7's default glues
+  text to a link on the next line.
+- Deployed to Vercel. `vercel.json` sets a CSP that allows same-origin CSS,
+  fonts and images only. Scripts, inline styles and third-party files are blocked.
 
 ## Commands
 - pnpm install | pnpm dev | pnpm build | pnpm preview | pnpm typecheck
 
 ## Rules
 - No stock photos of people — illustration only, matching the direction above.
-- The primary CTA points at the deployed billsteady-web app on Vercel
-  (`src/pages/index.astro`, `APP_URL` constant).
+- Copy must match what the product does today. No invented numbers, partners,
+  audits or dates. Payments go to a registered settlement address, never
+  "straight to the biller".
+- Every call to action uses `APP_URL` from `src/config.ts`.
+- The font is a self-hosted subset. A new character outside it falls back to
+  the system font; README.md has the rebuild command.
+- Text contrast is WCAG AA: white text needs brand-700 or darker, and amber
+  text needs sunrise-700.
 - Keep this page light — it's often the first thing a user on a cheap
   Android phone over 3G loads, before they've decided BillSteady is worth
-  their data. Current build: ~44KB total.
+  their data. Current home page: ~26KB transferred, font included.

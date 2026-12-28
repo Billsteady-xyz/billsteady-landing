@@ -1,6 +1,6 @@
 # Contributing to billsteady-landing
 
-This repo is the Astro marketing site. It's one of four BillSteady repos: [`billsteady-web`](https://github.com/Billsteady-xyz/billsteady-web), [`billsteady-backend`](https://github.com/Billsteady-xyz/billsteady-backend), [`billsteady-contracts`](https://github.com/Billsteady-xyz/billsteady-contracts). BillSteady is a non-custodial bill-pay app for Nigeria on Stellar. Users pay electricity, airtime, data and cable bills in XLM or USDC from their own wallet, and we never hold funds or keys.
+This repo is the Astro marketing site. It's one of four BillSteady repos: [`billsteady-web`](https://github.com/Billsteady-xyz/billsteady-web), [`billsteady-backend`](https://github.com/Billsteady-xyz/billsteady-backend), [`billsteady-contracts`](https://github.com/Billsteady-xyz/billsteady-contracts). BillSteady is a non-custodial bill-pay app for Nigeria on Stellar. It lets users pay electricity, airtime, data, cable and exam bills in XLM or USDC from their own wallet, and we never hold funds or keys. Today it is a testnet preview: no real bill is paid yet.
 
 ## Finding and claiming work
 
