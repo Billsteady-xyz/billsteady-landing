@@ -1,0 +1,27 @@
+---
+import Layout from "./Layout.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+}
+const { title, description, heading } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <SiteHeader />
+  <main id="main" tabindex="-1" class="mx-auto max-w-2xl px-5 pt-12 sm:pt-16">
+    <h1 class="text-4xl font-extrabold leading-tight text-stone-900">{heading}</h1>
+    <p class="mt-6 rounded-2xl bg-sunrise-100 p-5 text-stone-800">
+      <strong>Preview-stage text, pending legal review.</strong> It describes the testnet preview as it works today. It
+      will be replaced before BillSteady handles real payments.
+    </p>
+    <div class="legal mt-4">
+      <slot />
+    </div>
+  </main>
+  <SiteFooter />
+</Layout>

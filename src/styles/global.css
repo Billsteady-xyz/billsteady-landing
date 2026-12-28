@@ -60,3 +60,50 @@
 body {
   @apply bg-cream text-stone-800;
 }
+
+@layer components {
+  /* FAQ open/close marker, drawn in CSS so it needs no script or image. */
+  .faq-mark {
+    @apply relative h-4 w-4 flex-none text-brand-700;
+  }
+
+  .faq-mark::before,
+  .faq-mark::after {
+    content: "";
+    @apply absolute left-0 top-1/2 h-0.5 w-4 -translate-y-1/2 rounded-full bg-current;
+  }
+
+  .faq-mark::after {
+    @apply rotate-90;
+  }
+
+  details[open] > summary .faq-mark::after {
+    display: none;
+  }
+
+  /* Long-form text on /privacy and /terms. */
+  .legal {
+    @apply leading-relaxed text-stone-600;
+  }
+
+  .legal h2 {
+    @apply mt-10 text-xl font-extrabold text-stone-900;
+  }
+
+  .legal p,
+  .legal ul {
+    @apply mt-3;
+  }
+
+  .legal ul {
+    @apply list-disc space-y-2 pl-5;
+  }
+
+  .legal strong {
+    @apply text-stone-900;
+  }
+
+  .legal a {
+    @apply font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800;
+  }
+}

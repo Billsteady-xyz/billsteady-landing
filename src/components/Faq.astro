@@ -1,0 +1,108 @@
+---
+import { APP_URL, BILLERS, FRIENDBOT_URL, WALLETS, isPreview } from "../config";
+
+const item = "group rounded-2xl bg-white shadow-soft";
+const question =
+  "flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 font-bold text-stone-900 [&::-webkit-details-marker]:hidden";
+const answer = "space-y-3 px-5 pb-5 text-stone-600";
+const link = "font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800";
+---
+
+{/* Native <details>: works with no JavaScript, and browser find-in-page opens it. */}
+<section id="faq" class="mx-auto mt-24 max-w-3xl px-5 sm:mt-32">
+  <h2 class="text-balance text-center text-3xl font-extrabold text-stone-900 sm:text-4xl">Questions people ask first</h2>
+  <div class="mt-10 space-y-4">
+    {
+      isPreview && (
+        <details class={item} open>
+          <summary class={question}>
+            <h3>Is this real money?</h3>
+            <span class="faq-mark" aria-hidden="true" />
+          </summary>
+          <div class={answer}>
+            <p>
+              No. The preview runs on Stellar's test network, where XLM and USDC have no value. Connecting your wallet,
+              signing in and the payment itself are real testnet transactions. The last step, paying the biller, is
+              simulated. If the app says a bill is paid, that is a test result: your meter, phone or decoder gets nothing.
+            </p>
+            <p>
+              Real payments wait on a biller-payments account, a licensed partner, a legal opinion, an independent
+              contract audit and a contract on Stellar's main network.
+            </p>
+          </div>
+        </details>
+      )
+    }
+
+    <details class={item}>
+      <summary class={question}>
+        <h3>{isPreview ? "Which wallet do I need, and how do I get test XLM?" : "Which wallet do I need?"}</h3>
+        <span class="faq-mark" aria-hidden="true"></span>
+      </summary>
+      <div class={answer}>
+        <p>Any one of {WALLETS}.</p>
+        {
+          isPreview && (
+            <ol class="list-decimal space-y-2 pl-5">
+              <li>Switch your wallet to Stellar testnet. Not every wallet has that setting; Freighter does.</li>
+              <li>
+                Copy your public address, the one starting with G, and paste it into{" "}
+                <a href={FRIENDBOT_URL} class={link}>Stellar Lab's friendbot page</a> to get free test XLM.
+              </li>
+              <li>
+                Open <a href={APP_URL} class={link}>the preview</a> and connect.
+              </li>
+            </ol>
+          )
+        }
+        <p>Never type your secret key or recovery phrase into BillSteady or any faucet. Neither needs it.</p>
+      </div>
+    </details>
+
+    <details class={item}>
+      <summary class={question}>
+        <h3>Do you hold my funds?</h3>
+        <span class="faq-mark" aria-hidden="true"></span>
+      </summary>
+      <div class={answer}>
+        <p>
+          No. Your keys stay in your wallet and nothing moves until you sign. A smart contract then sends the payment, in
+          one step, from your wallet to the settlement address registered for that biller. It goes to that address, not
+          directly to the biller, and paying the biller is a separate step after it.
+        </p>
+      </div>
+    </details>
+
+    <details class={item}>
+      <summary class={question}>
+        <h3>What if the payment to the biller fails?</h3>
+        <span class="faq-mark" aria-hidden="true"></span>
+      </summary>
+      <div class={answer}>
+        <p>
+          The app tells you. A payment that reached the settlement address but not the biller is marked as failed, with a
+          refund owed to you, and is never shown as paid.
+        </p>
+        {isPreview && <p>In the preview, any amount owed is test money with no value.</p>}
+      </div>
+    </details>
+
+    <details class={item}>
+      <summary class={question}>
+        <h3>Which billers can I pick?</h3>
+        <span class="faq-mark" aria-hidden="true"></span>
+      </summary>
+      <div class={answer}>
+        <p>{BILLERS}.</p>
+        {
+          isPreview && (
+            <p>
+              They are listed so you can try the flow. BillSteady isn't connected to any of them yet, and a made-up meter
+              or phone number works fine.
+            </p>
+          )
+        }
+      </div>
+    </details>
+  </div>
+</section>
