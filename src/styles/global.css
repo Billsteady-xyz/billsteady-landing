@@ -9,6 +9,7 @@
   instead of gray ones, flat line-art illustrations instead of photography
   (no stock photos of people who don't look like the audience).
 */
+
 /*
   Plus Jakarta Sans, self-hosted (OFL, see public/fonts/OFL.txt). One variable
   file, 400-800, cut down to the characters this site uses: basic Latin,
@@ -57,8 +58,29 @@
   --shadow-soft-sunrise: 0 8px 24px -8px rgb(217 119 6 / 0.22);
 }
 
-body {
-  @apply bg-cream text-stone-800;
+@layer base {
+  html {
+    /* Keeps anchor targets clear of the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-cream text-stone-800;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-700);
+    outline-offset: 3px;
+  }
+
+  /* Skip-link target: focused by script-free navigation, not a control. */
+  main:focus-visible {
+    outline: none;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: white;
+  }
 }
 
 @layer components {
