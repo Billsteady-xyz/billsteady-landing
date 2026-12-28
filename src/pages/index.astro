@@ -1,114 +1,84 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import BlobBackdrop from "../components/BlobBackdrop.astro";
-import PhoneMockup from "../components/PhoneMockup.astro";
-import WalletIllustration from "../components/icons/WalletIllustration.astro";
 import DirectPayIllustration from "../components/icons/DirectPayIllustration.astro";
 import FeatureIcon from "../components/FeatureIcon.astro";
-
-// billsteady-web is now live (deployed to Vercel, not Cloudflare - the
-// Cloudflare token never arrived; Vercel was already working for this
-// page, so it was used instead). The app itself is honest about what
-// works today: connecting a wallet works for real, but paying a bill
-// needs a live backend that isn't deployed yet (Supabase/VTpass accounts
-// pending) - that's a true reflection of current state, not something
-// this link should paper over by pointing elsewhere.
-const APP_URL = "https://billsteady-web.vercel.app";
+import PhoneMockup from "../components/PhoneMockup.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import WalletIllustration from "../components/icons/WalletIllustration.astro";
+import { APP_URL, BILLERS, WALLETS, copy } from "../config";
 
 const steps = [
   {
     title: "Connect your Stellar wallet",
-    body: "Freighter, Lobstr, xBull, or any Stellar wallet you already use. No new account, no seed phrase to copy down.",
+    body: `${WALLETS}. No new account, and we never ask for your recovery phrase.`,
   },
   {
     title: "Pick a bill",
-    body: "Electricity, airtime, data, cable, school fees, a rent reference — real Nigerian billers.",
+    body: `Electricity, airtime, data, cable TV or exam fees: ${BILLERS}.`,
   },
   {
     title: "See the exact amount",
-    body: "In naira, and in XLM or USDC at today's rate — before you confirm anything.",
+    body: "In naira, and in XLM or USDC, before you confirm anything.",
   },
-  {
-    title: "Sign, and it's paid",
-    body: "Your wallet signs the transaction. Funds go straight to the biller. We never touch your money.",
-  },
+  copy.signStep,
 ];
 
-const trustPoints = [
+const keyPoints = [
   {
     icon: "non-custodial" as const,
-    title: "Non-custodial, always",
-    body: "Your wallet, your keys. BillSteady never holds your XLM or USDC — every payment is signed by you, on your device.",
+    title: "Non-custodial by design",
+    body: "Your wallet, your keys. BillSteady never holds your XLM or USDC, and nothing moves until you sign.",
   },
   {
     icon: "multi-asset" as const,
-    title: "Works with XLM and USDC",
-    body: "Hold either, or both. Pay with whichever you've got — no manual swapping first.",
+    title: "XLM and USDC",
+    body: "Hold either, or both. Pay with whichever you've got, with no swapping first.",
   },
   {
     icon: "real-billers" as const,
-    title: "Real Nigerian billers",
-    body: "DisCo, airtime, data, cable, school fees — not a crypto-only experiment with nowhere to spend it.",
+    title: "Built around Nigerian bills",
+    body: "Priced in naira, for the bills people pay every month. Not another token with nowhere to spend it.",
   },
   {
     icon: "diaspora" as const,
-    title: "Built for two kinds of senders",
-    body: "Nigerians who already hold crypto, and family abroad sending support home — straight to a real bill, not just a wallet address.",
+    title: "For home and abroad",
+    body: "For Nigerians who already hold crypto, and for family abroad who would rather cover the light bill than send cash.",
   },
 ];
 ---
 
 <Layout>
-  <!-- Nav -->
-  <header class="sticky top-0 z-20 border-b border-brand-100/70 bg-cream/90 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-      <a href="#top" class="flex items-center gap-2">
-        <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-600 text-sm font-extrabold text-white">
-          B
-        </div>
-        <span class="text-lg font-extrabold text-brand-700">BillSteady</span>
-      </a>
-      <nav class="hidden items-center gap-8 text-sm font-semibold text-stone-600 sm:flex">
-        <a href="#how-it-works" class="hover:text-brand-700">How it works</a>
-        <a href="#trust" class="hover:text-brand-700">Why it's safe</a>
-      </nav>
-      <a
-        href={APP_URL}
-        class="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-bold text-white shadow-soft transition-transform hover:bg-brand-700 active:scale-95"
-      >
-        Connect wallet
-      </a>
-    </div>
-  </header>
+  <SiteHeader />
 
-  <main id="top">
+  <main id="main" tabindex="-1">
     <!-- Hero -->
-    <section class="relative overflow-hidden px-5 pt-14 sm:pt-20">
+    <section class="relative overflow-hidden pt-14 sm:pt-20">
       <BlobBackdrop class="-right-40 -top-40 h-[560px] w-[560px] sm:-right-20" />
-      <div class="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
         <div>
           <p class="inline-flex items-center gap-2 rounded-full bg-brand-100 px-4 py-1.5 text-xs font-bold text-brand-700">
-            For Stellar wallet holders &middot; XLM &amp; USDC
+            {copy.badge}
           </p>
           <h1 class="mt-5 text-4xl font-extrabold leading-[1.1] text-stone-900 sm:text-5xl lg:text-[3.25rem]">
-            Pay your Nigerian bills straight from your crypto wallet.
+            {copy.headline}
           </h1>
-          <p class="mt-5 max-w-lg text-lg text-stone-600">
-            Connect your Stellar wallet, pick a bill &mdash; DisCo, rent, school fees, data &mdash; and pay
-            instantly in XLM or USDC. No off-ramp first, no middleman holding your funds.
+          <p class="mt-5 max-w-lg text-pretty text-lg text-stone-600">
+            {copy.lead}
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-4">
             <a
               href={APP_URL}
-              class="rounded-full bg-brand-600 px-7 py-3.5 text-base font-bold text-white shadow-soft transition-transform hover:bg-brand-700 active:scale-95"
+              class="rounded-full bg-brand-700 px-7 py-3.5 text-base font-bold text-white shadow-soft transition-transform hover:bg-brand-800 active:scale-95"
             >
-              Connect your wallet
+              {copy.cta}
             </a>
             <a href="#how-it-works" class="text-base font-bold text-brand-700 hover:text-brand-800">
               See how it works &rarr;
             </a>
           </div>
-          <p class="mt-4 text-sm text-stone-500">Non-custodial. Your keys, your funds, always.</p>
+          <p class="mt-4 text-sm text-stone-600">{copy.ctaNote}</p>
         </div>
         <div class="relative">
           <PhoneMockup />
@@ -118,71 +88,73 @@ const trustPoints = [
 
     <!-- Problem -->
     <section class="mx-auto mt-24 max-w-4xl px-5 text-center sm:mt-32">
-      <h2 class="text-3xl font-extrabold text-stone-900 sm:text-4xl">Your crypto is real money. Spending it shouldn't take three apps.</h2>
+      <h2 class="text-3xl text-balance font-extrabold text-stone-900 sm:text-4xl">Paying a bill with crypto shouldn't take three apps.</h2>
       <div class="mt-8 grid gap-6 text-left sm:grid-cols-2">
         <p class="rounded-2xl bg-white p-5 text-stone-600 shadow-sm">
           Paying a Nigerian bill with crypto today usually means an exchange to off-ramp, a bank
-          transfer, then the actual bill payment &mdash; three apps, three delays, three places something
-          can go wrong.
+          transfer, then the bill payment itself. That's three apps, and three places something can go
+          wrong.
         </p>
         <p class="rounded-2xl bg-white p-5 text-stone-600 shadow-sm">
-          Family abroad sending support home hit the same wall in reverse: stablecoins arrive in
-          seconds, but turning them into a paid light bill still takes days.
+          Family abroad hit the same wall from the other side. Stablecoins arrive in seconds, but
+          someone at home still has to turn them into a paid light bill.
         </p>
         <p class="rounded-2xl bg-white p-5 text-stone-600 shadow-sm">
-          Most crypto bill-pay experiences ask you to hand over custody first &mdash; send us your funds,
-          trust us to pay on your behalf.
+          Many crypto services ask you to hand over custody first: send us your funds, and trust us
+          to pay on your behalf.
         </p>
         <p class="rounded-2xl bg-white p-5 text-stone-600 shadow-sm">
-          The bill itself doesn't care how the money got there. It just needs to be paid, correctly,
-          on time, by you.
+          BillSteady is built to do it in one place. You pick the bill, see the price in naira and
+          sign once, from the wallet you already use.
         </p>
       </div>
     </section>
 
     <!-- How it works -->
-    <section id="how-it-works" class="relative mx-auto mt-24 max-w-6xl overflow-hidden px-5 sm:mt-32">
+    <section id="how-it-works" class="relative mt-24 overflow-hidden pb-8 sm:mt-32">
       <BlobBackdrop class="-left-52 top-20 h-[520px] w-[520px]" />
-      <div class="relative text-center">
-        <h2 class="text-3xl font-extrabold text-stone-900 sm:text-4xl">How BillSteady works</h2>
-        <p class="mx-auto mt-3 max-w-xl text-stone-600">Four steps. No off-ramp, no bank transfer, no waiting.</p>
-      </div>
-      <div class="relative mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          steps.map((step, i) => (
-            <div class="rounded-2xl bg-white p-6 text-center shadow-soft">
-              <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-sunrise-400 text-sm font-extrabold text-white">
-                {i + 1}
-              </div>
-              <h3 class="mt-4 text-lg font-bold text-stone-900">{step.title}</h3>
-              <p class="mt-2 text-sm text-stone-600">{step.body}</p>
-            </div>
-          ))
-        }
-      </div>
-      <div class="relative mt-16 grid items-center gap-10 lg:grid-cols-2">
-        <div class="mx-auto w-full max-w-sm rounded-2xl bg-white p-8 shadow-soft">
-          <WalletIllustration class="mx-auto h-48 w-48" />
-          <p class="mt-4 text-center text-sm font-semibold text-brand-700">Your funds stay in your own wallet</p>
+      <div class="relative mx-auto max-w-6xl px-5">
+        <div class="text-center">
+          <h2 class="text-3xl text-balance font-extrabold text-stone-900 sm:text-4xl">How BillSteady works</h2>
+          <p class="mx-auto mt-3 max-w-xl text-balance text-stone-600">{copy.stepsIntro}</p>
         </div>
-        <div class="mx-auto w-full max-w-sm rounded-2xl bg-white p-8 shadow-soft">
-          <DirectPayIllustration class="mx-auto h-48 w-48" />
-          <p class="mt-4 text-center text-sm font-semibold text-brand-700">Paid straight to the biller, no custody in between</p>
+        <ol class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            steps.map((step, i) => (
+              <li class="rounded-2xl bg-white p-6 text-center shadow-soft">
+                <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-sunrise-400 text-sm font-extrabold text-stone-900" aria-hidden="true">
+                  {i + 1}
+                </div>
+                <h3 class="mt-4 text-lg font-bold text-stone-900">{step.title}</h3>
+                <p class="mt-2 text-sm text-stone-600">{step.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="mt-16 grid items-center gap-10 lg:grid-cols-2">
+          <div class="mx-auto w-full max-w-sm rounded-2xl bg-white p-8 shadow-soft">
+            <WalletIllustration class="mx-auto h-48 w-48" />
+            <p class="mt-4 text-center text-sm font-semibold text-brand-700">Your funds stay in your wallet until you sign</p>
+          </div>
+          <div class="mx-auto w-full max-w-sm rounded-2xl bg-white p-8 shadow-soft">
+            <DirectPayIllustration class="mx-auto h-48 w-48" />
+            <p class="mt-4 text-center text-sm font-semibold text-brand-700">One signature, straight to settlement</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Trust -->
-    <section id="trust" class="mx-auto mt-24 max-w-6xl px-5 sm:mt-32">
+    <!-- Your keys -->
+    <section id="your-keys" class="mx-auto mt-24 max-w-6xl px-5 sm:mt-32">
       <div class="text-center">
-        <h2 class="text-3xl font-extrabold text-stone-900 sm:text-4xl">Built so there's nothing to worry about</h2>
-        <p class="mx-auto mt-3 max-w-xl text-stone-600">
-          BillSteady never custodies your crypto. Your wallet signs every payment &mdash; we just connect it to a real bill.
+        <h2 class="text-3xl text-balance font-extrabold text-stone-900 sm:text-4xl">Your wallet stays in charge</h2>
+        <p class="mx-auto mt-3 max-w-xl text-balance text-stone-600">
+          BillSteady prepares the payment. Only your wallet can approve it.
         </p>
       </div>
       <div class="mt-12 grid gap-6 sm:grid-cols-2">
         {
-          trustPoints.map((point) => (
+          keyPoints.map((point) => (
             <div class="flex gap-4 rounded-2xl bg-brand-50/60 p-6">
               <div class="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-white shadow-sm">
                 <FeatureIcon name={point.icon} />
@@ -197,32 +169,23 @@ const trustPoints = [
       </div>
     </section>
 
-    <!-- CTA footer -->
-    <section class="relative mx-auto mt-24 max-w-5xl overflow-hidden rounded-[2.5rem] bg-brand-700 px-8 py-16 text-center sm:mt-32 sm:px-16">
+    <!-- Closing CTA -->
+    <section class="on-dark relative mx-auto mt-24 max-w-5xl overflow-hidden rounded-[2.5rem] bg-brand-700 px-8 py-16 text-center sm:mt-32 sm:px-16">
       <BlobBackdrop class="-bottom-40 -right-40 h-[480px] w-[480px] opacity-30" />
       <div class="relative">
-        <h2 class="text-3xl font-extrabold text-white sm:text-4xl">Connect your wallet and pay your next bill</h2>
-        <p class="mx-auto mt-4 max-w-md text-brand-100">
-          Works with XLM and USDC. Non-custodial, always. No signup beyond your wallet.
+        <h2 class="text-3xl text-balance font-extrabold text-white sm:text-4xl">{copy.closing.title}</h2>
+        <p class="mx-auto mt-4 max-w-md text-balance text-brand-100">
+          {copy.closing.body}
         </p>
         <a
           href={APP_URL}
           class="mt-8 inline-block rounded-full bg-sunrise-400 px-8 py-3.5 text-base font-bold text-stone-900 shadow-soft-sunrise transition-transform hover:bg-sunrise-500 active:scale-95"
         >
-          Connect your wallet
+          {copy.cta}
         </a>
       </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="mx-auto mt-20 max-w-6xl px-5 pb-10 pt-8 text-center text-sm text-stone-500">
-      <p>BillSteady &middot; Nigeria, then Kenya and Ghana.</p>
-      <p class="mt-2">
-        Built in the open &mdash;
-        <a href="https://github.com/Billsteady-xyz" class="font-semibold text-brand-700 hover:underline">
-          github.com/Billsteady-xyz
-        </a>
-      </p>
-    </footer>
   </main>
+
+  <SiteFooter />
 </Layout>

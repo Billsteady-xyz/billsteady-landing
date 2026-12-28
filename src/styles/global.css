@@ -46,6 +46,8 @@
   --color-sunrise-400: #fbbf24;
   --color-sunrise-500: #f59e0b;
   --color-sunrise-600: #d97706;
+  /* Amber text on white or sunrise-100: 600 is only 3.2:1, this passes AA. */
+  --color-sunrise-700: #b45309;
 
   /* Warm cream, not stark white - the "optimistic" half of the direction. */
   --color-cream: #fffbf2;

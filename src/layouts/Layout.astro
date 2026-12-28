@@ -1,20 +1,20 @@
 ---
 import "../styles/global.css";
 import fontUrl from "../assets/fonts/plus-jakarta-sans-subset.woff2?url";
+import { copy } from "../config";
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const {
-  title = "BillSteady — pay Nigerian bills with XLM or USDC",
-  description = "Connect your Stellar wallet and pay real Nigerian bills — electricity, airtime, data, school fees — directly in XLM or USDC. Non-custodial, always.",
-} = Astro.props;
+const { title = copy.title, description = copy.description } = Astro.props;
 
 // Canonical/og:url from the configured site, so a preview deployment never
-// advertises its own preview hostname as the canonical page.
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href;
+// advertises its own preview hostname as the canonical page. No trailing
+// slash, to match the sitemap and the footer links.
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
+const canonical = new URL(path, Astro.site).href;
 ---
 
 <!doctype html>
@@ -22,28 +22,34 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : As
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#0f766e" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
-
-    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
   </head>
   <body class="font-sans antialiased">
     <a
-      href="#top"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand-700 focus:px-5 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-2 focus:text-sm focus:font-bold focus:text-brand-800"
     >
       Skip to content
     </a>
+    {
+      copy.notice && (
+        <aside aria-label="Preview notice" class="bg-brand-800 px-5 py-2.5 text-center text-sm text-white">
+          <strong>{copy.notice.lead}</strong> {copy.notice.body}
+        </aside>
+      )
+    }
     <slot />
   </body>
 </html>
