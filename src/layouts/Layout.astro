@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import fontUrl from "../assets/fonts/plus-jakarta-sans-subset.woff2?url";
 
 interface Props {
   title?: string;
@@ -34,12 +35,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : As
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
   </head>
   <body class="font-sans antialiased">
     <a

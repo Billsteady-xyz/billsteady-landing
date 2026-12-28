@@ -9,6 +9,23 @@
   instead of gray ones, flat line-art illustrations instead of photography
   (no stock photos of people who don't look like the audience).
 */
+/*
+  Plus Jakarta Sans, self-hosted (OFL, see public/fonts/OFL.txt). One variable
+  file, 400-800, cut down to the characters this site uses: basic Latin,
+  common punctuation, arrows and the naira sign. A character outside
+  unicode-range falls back to the system font. README.md has the command to
+  rebuild it.
+*/
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../assets/fonts/plus-jakarta-sans-subset.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+00D7, U+2013, U+2014, U+2018, U+2019, U+201C, U+201D, U+2022,
+    U+2026, U+20A6, U+2190, U+2192, U+2197, U+2248;
+}
+
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
@@ -40,5 +57,4 @@
 
 body {
   @apply bg-cream text-stone-800;
-  font-feature-settings: "ss01" on;
 }
