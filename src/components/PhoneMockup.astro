@@ -1,11 +1,15 @@
 ---
-// A hand-built mockup of what the revamped app's pay flow will look like -
-// not a screenshot (the real screen doesn't exist yet), so it's framed
-// around the decided flow: connect wallet -> pick a bill -> see the XLM/
-// USDC amount -> sign and pay, non-custodially.
+// An illustration of the pay flow (connect wallet -> pick a bill -> see the
+// amount -> sign), not a screenshot of the app. Exposed to assistive tech as
+// one labelled image, so its tiny text isn't read out as page content.
+import { isPreview } from "../config";
 ---
 
-<div class="relative mx-auto w-[260px] select-none sm:w-[300px]">
+<div
+  class="relative mx-auto w-[260px] select-none sm:w-[300px]"
+  role="img"
+  aria-label={`Illustration of the BillSteady app: an Ikeja Electric bill of 5,000 naira, ready to sign${isPreview ? " as a test payment" : ""}.`}
+>
   <div class="rounded-[2.5rem] border-[8px] border-stone-900 bg-stone-900 shadow-soft">
     <div class="overflow-hidden rounded-[2rem] bg-cream-100">
       <!-- status bar -->
@@ -25,39 +29,39 @@
 
       <!-- wallet balance card -->
       <div class="m-3 rounded-xl bg-white p-3 shadow-sm">
-        <p class="text-[9px] text-stone-500">Your wallet &middot; non-custodial</p>
+        <p class="text-[9px] text-stone-500">{isPreview ? "Your wallet · test money" : "Your wallet · non-custodial"}</p>
         <div class="mt-1 flex items-center justify-between">
           <span class="text-[11px] font-bold text-brand-700">842 XLM</span>
-          <span class="text-[11px] font-bold text-sunrise-600">120 USDC</span>
+          <span class="text-[11px] font-bold text-sunrise-700">120 USDC</span>
         </div>
       </div>
 
       <!-- bill picker -->
       <div class="mx-3 rounded-xl border-l-4 border-brand-600 bg-brand-50 p-3">
         <p class="text-[10px] font-bold text-brand-700">Ikeja Electric (DisCo)</p>
-        <p class="mt-1 text-[9px] text-stone-600">Meter 04521 &middot; due now</p>
+        <p class="mt-1 text-[9px] text-stone-600">Meter 04521</p>
       </div>
 
       <!-- amount card -->
       <div class="mx-3 mt-3 rounded-xl bg-white p-3 shadow-sm">
         <p class="text-[9px] text-stone-500">You pay</p>
-        <p class="text-lg font-extrabold text-stone-900">&#8358;18,500</p>
-        <p class="text-[10px] font-semibold text-sunrise-600">&asymp; 24.6 USDC at today's rate</p>
+        <p class="text-lg font-extrabold text-stone-900">&#8358;5,000</p>
+        <p class="text-[10px] font-semibold text-sunrise-700">Shown in XLM or USDC before you sign</p>
       </div>
 
       <!-- pay button -->
       <div class="m-3">
-        <div class="rounded-full bg-brand-600 py-2.5 text-center text-[11px] font-bold text-white shadow-sm">
-          Sign &amp; pay
+        <div class="rounded-full bg-brand-700 py-2.5 text-center text-[11px] font-bold text-white shadow-sm">
+          {isPreview ? "Sign test payment" : "Sign & pay"}
         </div>
-        <p class="mt-1.5 text-center text-[8px] text-stone-500">Straight to the biller &middot; we never hold your funds</p>
+        <p class="mt-1.5 text-center text-[8px] text-stone-600">{isPreview ? "Testnet · no real bill is paid" : "We never hold your funds"}</p>
       </div>
 
       <!-- tab bar -->
       <div class="flex border-t border-brand-100 bg-white px-2 py-2">
         {
           ["Wallet", "Pay a bill", "History"].map((tab, i) => (
-            <div class={`flex-1 rounded-lg py-1 text-center text-[8px] font-semibold ${i === 1 ? "bg-brand-50 text-brand-700" : "text-stone-400"}`}>
+            <div class={`flex-1 rounded-lg py-1 text-center text-[8px] font-semibold ${i === 1 ? "bg-brand-50 text-brand-700" : "text-stone-500"}`}>
               {tab}
             </div>
           ))

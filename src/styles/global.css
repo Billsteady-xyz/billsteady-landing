@@ -9,6 +9,24 @@
   instead of gray ones, flat line-art illustrations instead of photography
   (no stock photos of people who don't look like the audience).
 */
+
+/*
+  Plus Jakarta Sans, self-hosted (OFL, see public/fonts/OFL.txt). One variable
+  file, 400-800, cut down to the characters this site uses: basic Latin,
+  common punctuation, arrows and the naira sign. A character outside
+  unicode-range falls back to the system font. README.md has the command to
+  rebuild it.
+*/
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../assets/fonts/plus-jakarta-sans-subset.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+00D7, U+2013, U+2014, U+2018, U+2019, U+201C, U+201D, U+2022,
+    U+2026, U+20A6, U+2190, U+2192, U+2197, U+2248;
+}
+
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
@@ -29,6 +47,8 @@
   --color-sunrise-400: #fbbf24;
   --color-sunrise-500: #f59e0b;
   --color-sunrise-600: #d97706;
+  /* Amber text on white or sunrise-100: 600 is only 3.2:1, this passes AA. */
+  --color-sunrise-700: #b45309;
 
   /* Warm cream, not stark white - the "optimistic" half of the direction. */
   --color-cream: #fffbf2;
@@ -38,7 +58,74 @@
   --shadow-soft-sunrise: 0 8px 24px -8px rgb(217 119 6 / 0.22);
 }
 
-body {
-  @apply bg-cream text-stone-800;
-  font-feature-settings: "ss01" on;
+@layer base {
+  html {
+    /* Keeps anchor targets clear of the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-cream text-stone-800;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-700);
+    outline-offset: 3px;
+  }
+
+  /* Skip-link target: focused by script-free navigation, not a control. */
+  main:focus-visible {
+    outline: none;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: white;
+  }
+}
+
+@layer components {
+  /* FAQ open/close marker, drawn in CSS so it needs no script or image. */
+  .faq-mark {
+    @apply relative h-4 w-4 flex-none text-brand-700;
+  }
+
+  .faq-mark::before,
+  .faq-mark::after {
+    content: "";
+    @apply absolute left-0 top-1/2 h-0.5 w-4 -translate-y-1/2 rounded-full bg-current;
+  }
+
+  .faq-mark::after {
+    @apply rotate-90;
+  }
+
+  details[open] > summary .faq-mark::after {
+    display: none;
+  }
+
+  /* Long-form text on /privacy and /terms. */
+  .legal {
+    @apply leading-relaxed text-stone-600;
+  }
+
+  .legal h2 {
+    @apply mt-10 text-xl font-extrabold text-stone-900;
+  }
+
+  .legal p,
+  .legal ul {
+    @apply mt-3;
+  }
+
+  .legal ul {
+    @apply list-disc space-y-2 pl-5;
+  }
+
+  .legal strong {
+    @apply text-stone-900;
+  }
+
+  .legal a {
+    @apply font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800;
+  }
 }

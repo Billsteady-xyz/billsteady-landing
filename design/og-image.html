@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Source of public/og-image.png. Open at 1200x630 and screenshot; see README.md. -->
+<html lang="en">
+  <meta charset="utf-8" />
+  <style>
+    @font-face { font-family: PJS; src: url("../src/assets/fonts/plus-jakarta-sans-subset.woff2"); font-weight: 400 800; }
+    * { margin: 0; box-sizing: border-box; }
+    body { width: 1200px; height: 630px; position: relative; overflow: hidden; background: #fffbf2; color: #1c1917; font-family: PJS, sans-serif; }
+    .blob { position: absolute; right: -170px; top: -150px; width: 860px; height: 860px; }
+    .copy { position: absolute; left: 80px; top: 76px; width: 690px; }
+    .brand { display: flex; align-items: center; gap: 18px; font-size: 38px; font-weight: 800; color: #0f766e; }
+    .brand b { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: #0d9488; color: #fff; font-size: 32px; }
+    h1 { margin-top: 52px; font-size: 64px; line-height: 1.1; font-weight: 800; }
+    .stage { display: inline-block; margin-top: 44px; padding: 16px 28px; border-radius: 999px; background: #115e59; color: #fff; font-size: 26px; font-weight: 700; }
+    .bill { position: absolute; right: 84px; top: 158px; width: 300px; padding: 32px; border-radius: 36px; background: #fff; box-shadow: 0 24px 60px -20px rgb(15 118 110 / .35); }
+    .bill p { font-size: 21px; font-weight: 600; color: #57534e; }
+    .bill .amt { margin: 10px 0 22px; font-size: 54px; font-weight: 800; color: #1c1917; }
+    .bill .tok { display: flex; gap: 12px; }
+    .bill .tok span { padding: 8px 18px; border-radius: 999px; font-size: 21px; font-weight: 800; background: #ccfbf1; color: #0f766e; }
+    .bill .tok span + span { background: #fef3c7; color: #b45309; }
+    .bill .go { margin-top: 26px; padding: 18px 0; border-radius: 999px; background: #0f766e; color: #fff; font-size: 23px; font-weight: 700; text-align: center; }
+  </style>
+  <body>
+    <svg class="blob" viewBox="0 0 600 600" fill="none">
+      <path d="M421 55c62 36 111 103 118 174 7 71-28 146-85 192-57 46-136 63-206 46-70-17-131-67-157-131-26-64-17-142 22-196 39-54 108-84 174-93 35-5 72-13 134 8Z" fill="#ccfbf1" opacity=".6" />
+      <path d="M360 140c40 22 71 65 75 110 4 45-19 93-56 121-37 29-88 39-132 27-44-12-82-45-98-86-16-41-10-90 16-124 26-34 70-52 112-58 22-3 46-7 83 10Z" fill="#fef3c7" opacity=".7" />
+    </svg>
+    <div class="copy">
+      <div class="brand"><b>B</b>BillSteady</div>
+      <h1>Nigerian bills, from your own Stellar wallet</h1>
+      <p class="stage">Testnet preview: no real money moves yet</p>
+    </div>
+    <div class="bill">
+      <p>Ikeja Electric</p>
+      <p class="amt">₦5,000</p>
+      <div class="tok"><span>XLM</span><span>USDC</span></div>
+      <div class="go">Sign test payment</div>
+    </div>
+  </body>
+</html>

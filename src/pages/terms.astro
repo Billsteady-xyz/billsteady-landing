@@ -1,0 +1,59 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { APP_URL, GITHUB_ORG_URL, ISSUES_URL, PRIVATE_REPORT_URL, assertPreviewStage } from "../config";
+
+assertPreviewStage("/terms");
+---
+
+<LegalLayout
+  title="Terms | BillSteady testnet preview"
+  description="The terms for trying the BillSteady testnet preview: test money only, no real bills paid, provided as it is."
+  heading="Terms for the preview"
+>
+  <p>These terms cover this website and <a href={APP_URL}>the BillSteady preview app</a>.</p>
+
+  <h2>It is a test, not a payment service</h2>
+  <p>
+    The preview runs on Stellar's test network. Test XLM and test USDC have no value. The step that pays the biller is
+    simulated, so <strong>no real bill is paid, whatever status the app shows</strong>. Don't rely on it for electricity,
+    airtime, data, TV or exam fees you need.
+  </p>
+
+  <h2>Never send real assets</h2>
+  <p>
+    Keep your wallet on testnet while you use the preview. Don't send real XLM, USDC or anything else to an address you
+    see in it. Blockchain transfers can't be reversed, and we may be unable to recover them.
+  </p>
+
+  <h2>Your wallet is yours</h2>
+  <p>
+    You choose the wallet, you keep its keys, and you approve every transaction. Check what your wallet shows before you
+    sign. We will never ask for your secret key or recovery phrase.
+  </p>
+
+  <h2>Failed test payments</h2>
+  <p>
+    If the simulated biller step fails after your test payment settles, the app marks the order as failed with a refund
+    owed. That is part of the test. Test assets have no value, and we make no promise about when or whether they are
+    returned.
+  </p>
+
+  <h2>What to expect</h2>
+  <p>
+    The preview is provided as it is. It may break, change or go offline, and orders may be reset without notice. The
+    smart contract has not had an independent audit. Billers and wallets are named only so you can recognise them; they
+    have not endorsed BillSteady.
+  </p>
+
+  <h2>Fair use</h2>
+  <p>
+    Don't use the preview to break the law, to disrupt it for others, or to enter other people's personal details. Found
+    a security problem? Please use the <a href={PRIVATE_REPORT_URL}>private report form on GitHub</a>, not a public issue.
+  </p>
+
+  <h2>Code and questions</h2>
+  <p>
+    The source is <a href={GITHUB_ORG_URL}>public on GitHub</a>, under the licence in each repository. For anything else,
+    <a href={ISSUES_URL}>open an issue</a>. Issues are public, so leave personal details out.
+  </p>
+</LegalLayout>

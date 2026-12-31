@@ -1,19 +1,22 @@
 ---
 import "../styles/global.css";
+import fontUrl from "../assets/fonts/plus-jakarta-sans-subset.woff2?url";
+import { copy } from "../config";
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const {
-  title = "BillSteady — pay Nigerian bills with XLM or USDC",
-  description = "Connect your Stellar wallet and pay real Nigerian bills — electricity, airtime, data, school fees — directly in XLM or USDC. Non-custodial, always.",
-} = Astro.props;
+const { title = copy.title, description = copy.description, noindex = false } = Astro.props;
 
 // Canonical/og:url from the configured site, so a preview deployment never
-// advertises its own preview hostname as the canonical page.
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href;
+// advertises its own preview hostname as the canonical page. No trailing
+// slash, to match the sitemap and the footer links.
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL("/og-image.png", Astro.site).href;
 ---
 
 <!doctype html>
@@ -21,33 +24,41 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : As
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#0f766e" />
 
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:site_name" content="BillSteady" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={copy.title} />
     <meta name="twitter:card" content="summary_large_image" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body class="font-sans antialiased">
     <a
-      href="#top"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand-700 focus:px-5 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-2 focus:text-sm focus:font-bold focus:text-brand-800"
     >
       Skip to content
     </a>
+    {
+      copy.notice && (
+        <aside aria-label="Preview notice" class="bg-brand-800 px-5 py-2.5 text-center text-sm text-white">
+          <strong>{copy.notice.lead}</strong> {copy.notice.body}
+        </aside>
+      )
+    }
     <slot />
   </body>
 </html>
